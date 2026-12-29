@@ -4,9 +4,13 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "tools" / "dsh3d.py"
+SPEC = importlib.util.spec_from_file_location("dsh3d", CLI)
+DSH3D = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(DSH3D)
 
 
 class CliSmokeTests(unittest.TestCase):
@@ -23,12 +27,28 @@ class CliSmokeTests(unittest.TestCase):
         payload = json.loads(result.stdout)
         self.assertEqual(payload["skill"], "DSH-3D-Engine-Skill")
         self.assertIn("engines", payload)
+        self.assertFalse(payload["ai_generation"]["configured"])
 
     def test_plan_has_safety_rules(self):
         result = self.run_cli("plan", "--task", "制作人物模型并导入游戏场景")
         payload = json.loads(result.stdout)
-        self.assertIn("BlenderDA", payload["suggested_route"])
+        self.assertEqual(payload["suggested_route"], "BlenderDA -> Unreal Engine")
         self.assertTrue(payload["safety"])
+        self.assertIn("不代表已执行", payload["note"])
+
+    def test_engine_candidate_paths_are_separated(self):
+        with patch("dsh3d.platform.system", return_value="Windows"):
+            blender_paths = DSH3D._candidate_paths("blender")
+            unreal_paths = DSH3D._candidate_paths("unreal")
+        self.assertTrue(blender_paths)
+        self.assertTrue(unreal_paths)
+        self.assertTrue(all("blender" in p.lower() for p in blender_paths))
+        self.assertTrue(all("unrealeditor" in p.lower() for p in unreal_paths))
+
+    def test_missing_blender_script_fails_safely(self):
+        result = self.run_cli("blender-script", "--script", "missing.py", "--blender", "missing-blender")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("未找到 BlenderDA/Blender", result.stderr)
 
 
 if __name__ == "__main__":
