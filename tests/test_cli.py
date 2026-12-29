@@ -1,7 +1,9 @@
 import importlib.util
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -47,9 +49,19 @@ class CliSmokeTests(unittest.TestCase):
         self.assertTrue(all("unrealeditor" in p.lower() for p in unreal_paths))
 
     def test_missing_blender_script_fails_safely(self):
-        result = self.run_cli("blender-script", "--script", "missing.py", "--blender", "missing-blender")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            fake_blender = Path(temp_dir) / ("blender.exe" if os.name == "nt" else "blender")
+            fake_blender.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            fake_blender.chmod(0o755)
+            result = self.run_cli(
+                "blender-script",
+                "--script",
+                str(Path(temp_dir) / "not-created.py"),
+                "--blender",
+                str(fake_blender),
+            )
         self.assertEqual(result.returncode, 2)
-        self.assertIn("未找到 BlenderDA/Blender", result.stderr)
+        self.assertIn("脚本不存在", result.stderr)
 
 
 if __name__ == "__main__":
