@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "tools" / "dsh3d.py"
 SPEC = importlib.util.spec_from_file_location("dsh3d", CLI)
 DSH3D = importlib.util.module_from_spec(SPEC)
+sys.modules["dsh3d"] = DSH3D
 SPEC.loader.exec_module(DSH3D)
 
 
