@@ -12,36 +12,39 @@ import sys
 from pathlib import Path
 
 
-def _candidate_paths() -> list[str]:
+def _candidate_paths(engine: str) -> list[str]:
     system = platform.system()
-    values: list[str] = []
-    if system == "Windows":
-        values += [
-            r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe",
-            r"C:\Program Files\Blender Foundation\Blender 4.4\blender.exe",
-            r"C:\Program Files\Blender Foundation\Blender 4.3\blender.exe",
-            r"C:\Program Files\Blender Foundation\Blender\blender.exe",
-            r"C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe",
-            r"D:\UnrealEngineBW\Engine\Binaries\Win64\UnrealEditor.exe",
-        ]
-    elif system == "Darwin":
-        values += [
-            "/Applications/Blender.app/Contents/MacOS/Blender",
-            "/Applications/Unreal Engine/UE_5.9/Engine/Binaries/Mac/UnrealEditor",
-        ]
-    else:
-        values += [
-            "/usr/bin/blender", "/usr/local/bin/blender",
+    if engine == "blender":
+        if system == "Windows":
+            return [
+                r"C:\\Program Files\\Blender Foundation\\Blender 5.4\\blender.exe",
+                r"C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+                r"C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe",
+                r"C:\\Program Files\\Blender Foundation\\Blender 4.3\\blender.exe",
+                r"C:\\Program Files\\Blender Foundation\\Blender\\blender.exe",
+            ]
+        if system == "Darwin":
+            return ["/Applications/Blender.app/Contents/MacOS/Blender"]
+        return ["/usr/bin/blender", "/usr/local/bin/blender"]
+    if engine == "unreal":
+        if system == "Windows":
+            return [
+                r"C:\\Program Files\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+                r"D:\\UnrealEngineBW\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+            ]
+        if system == "Darwin":
+            return ["/Applications/Unreal Engine/UE_5.9/Engine/Binaries/Mac/UnrealEditor"]
+        return [
             "/opt/UnrealEngineBW/Engine/Binaries/Linux/UnrealEditor",
             "/opt/UnrealEngine/Engine/Binaries/Linux/UnrealEditor",
         ]
-    return values
+    return []
 
 
-def find_executable(explicit: str | None, env_name: str, names: tuple[str, ...]) -> str | None:
+def find_executable(explicit: str | None, env_name: str, names: tuple[str, ...], engine: str) -> str | None:
     candidates = [explicit, os.environ.get(env_name)]
     candidates.extend(shutil.which(name) for name in names)
-    candidates.extend(_candidate_paths())
+    candidates.extend(_candidate_paths(engine))
     for item in candidates:
         if not item:
             continue
@@ -52,8 +55,8 @@ def find_executable(explicit: str | None, env_name: str, names: tuple[str, ...])
 
 
 def doctor(args: argparse.Namespace) -> int:
-    blender = find_executable(args.blender, "DSH3D_BLENDER", ("blender", "blenderda"))
-    unreal = find_executable(args.unreal, "DSH3D_UNREAL_EDITOR", ("UnrealEditor", "UnrealEditor.exe"))
+    blender = find_executable(args.blender, "DSH3D_BLENDER", ("blender", "blenderda"), "blender")
+    unreal = find_executable(args.unreal, "DSH3D_UNREAL_EDITOR", ("UnrealEditor", "UnrealEditor.exe"), "unreal")
     result = {
         "skill": "DSH-3D-Engine-Skill",
         "platform": platform.platform(),
