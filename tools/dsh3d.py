@@ -115,7 +115,7 @@ def plan(args: argparse.Namespace) -> int:
 
 
 def run_blender_script(args: argparse.Namespace) -> int:
-    blender = find_executable(args.blender, "DSH3D_BLENDER", ("blender", "blenderda"))
+    blender = find_executable(args.blender, "DSH3D_BLENDER", ("blender", "blenderda"), "blender")
     script = Path(args.script).expanduser().resolve()
     if not blender:
         print("错误：未找到 BlenderDA/Blender。请使用 --blender 或设置 DSH3D_BLENDER。", file=sys.stderr)
