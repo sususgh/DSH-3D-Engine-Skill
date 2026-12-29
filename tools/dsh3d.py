@@ -17,11 +17,11 @@ def _candidate_paths(engine: str) -> list[str]:
     if engine == "blender":
         if system == "Windows":
             return [
-                r"C:\\Program Files\\Blender Foundation\\Blender 5.4\\blender.exe",
-                r"C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
-                r"C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe",
-                r"C:\\Program Files\\Blender Foundation\\Blender 4.3\\blender.exe",
-                r"C:\\Program Files\\Blender Foundation\\Blender\\blender.exe",
+                r"C:\Program Files\Blender Foundation\Blender 5.4\blender.exe",
+                r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe",
+                r"C:\Program Files\Blender Foundation\Blender 4.4\blender.exe",
+                r"C:\Program Files\Blender Foundation\Blender 4.3\blender.exe",
+                r"C:\Program Files\Blender Foundation\Blender\blender.exe",
             ]
         if system == "Darwin":
             return ["/Applications/Blender.app/Contents/MacOS/Blender"]
@@ -29,8 +29,8 @@ def _candidate_paths(engine: str) -> list[str]:
     if engine == "unreal":
         if system == "Windows":
             return [
-                r"C:\\Program Files\\Epic Games\\UE_5.9\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
-                r"D:\\UnrealEngineBW\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+                r"C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe",
+                r"D:\UnrealEngineBW\Engine\Binaries\Win64\UnrealEditor.exe",
             ]
         if system == "Darwin":
             return ["/Applications/Unreal Engine/UE_5.9/Engine/Binaries/Mac/UnrealEditor"]
