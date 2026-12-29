@@ -1,0 +1,87 @@
+# DSH-3D-Engine-Skill
+
+**大肥鱼 3D 游戏引擎 Skill**：以 AI 任务编排为核心，连接 BlenderDA 与 UnrealEngineBW（UE 5.9），覆盖从 3D 资产制作到游戏场景集成的工作流。
+
+## 引擎分工
+
+| 组件 | 职责 |
+|---|---|
+| BlenderDA | 3D 建模、雕刻、拓扑、UV、材质贴图、骨骼与动画 |
+| UnrealEngineBW | Unreal Engine 5.9 底层引擎，实时渲染、关卡、游戏运行与集成 |
+| 本 Skill | 自然语言任务拆解、自动检测引擎、工作流编排、质量检查与交付 |
+
+两个引擎仓库保持独立。本项目不复制或重新分发 Unreal Engine / BlenderDA 源码。
+
+## 功能规划
+
+- [x] Skill 入口与工作流规则
+- [x] 本地引擎环境检测 CLI
+- [x] Blender Python 自动化示例
+- [x] Unreal Python 导入/验收脚本示例
+- [x] 适配器与安全边界文档
+- [ ] BlenderDA 专用 API/IPC 适配器（需确认该分支实际暴露的接口）
+- [ ] UE 项目自动导入与资产验收的端到端测试
+- [ ] 文本/图片转 3D 模型适配器（需选择并配置实际模型）
+- [ ] 人物高精度建模、自动拓扑、自动绑定与动作生成模型集成
+
+勾选表示仓库中已有基础实现/示例，不代表已在用户电脑上通过实机测试。
+
+## 快速开始
+
+要求：Python 3.10+。本 CLI 当前只依赖 Python 标准库。
+
+```bash
+python tools/dsh3d.py doctor
+python tools/dsh3d.py plan --task "创建一把带 PBR 材质的科幻风格长剑"
+```
+
+Windows PowerShell：
+```powershell
+py -3 tools/dsh3d.py doctor
+```
+
+## 自动检测
+
+可通过命令行显式指定软件路径：
+
+```bash
+python tools/dsh3d.py doctor --blender "D:\\BlenderDA\\blender.exe" --unreal "D:\\UnrealEngineBW\\Engine\\Binaries\\Win64\\UnrealEditor.exe"
+```
+
+环境变量：
+- `DSH3D_BLENDER`：BlenderDA/Blender 可执行文件
+- `DSH3D_UNREAL_EDITOR`：Unreal Editor 可执行文件
+
+## 目录结构
+
+```text
+.
+├── SKILL.md
+├── README.md
+├── LICENSES.md
+├── tools/
+│   └── dsh3d.py
+├── engines/
+│   ├── blenderda/README.md
+│   └── unreal-engine/README.md
+├── workflows/
+│   ├── blender/create_primitive_scene.py
+│   └── unreal/import_assets.py
+├── docs/
+│   ├── ADAPTERS.md
+│   ├── ROADMAP.md
+│   └── VALIDATION.md
+└── tests/
+    └── test_cli.py
+```
+
+## 重要说明
+
+1. 软件检测成功 ≠ 软件已获得控制权限。自动化仍需本机进程权限、脚本接口或 MCP/IPC 桥接。
+2. 图片转 3D、文字转 3D、高精度人物生成等能力需要另行配置模型/服务。
+3. Unreal Engine 使用条款及 BlenderDA 上游许可须分别遵守；参见 [LICENSES.md](LICENSES.md)。
+4. 当前示例工作流不应直接用于覆盖生产项目。请先在副本/测试项目验证。
+
+## 状态
+
+当前版本为初始开发骨架。已提交的 CLI、脚本和文档提供可执行起点；BlenderDA 专用控制链路、真实 AI 生成模型和 UE 端到端验收仍需在目标 Windows 环境验证。
