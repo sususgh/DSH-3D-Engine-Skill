@@ -59,7 +59,7 @@ py -3 tools/dsh3d.py doctor
 py -3 tools/reference_receiver.py --host 127.0.0.1 --port 8765
 ```
 
-可设置 `DSH3D_REFERENCE_TOKEN` 启用 Bearer Token。视觉 Skill 将参考包 POST 到 `/references`；服务验证结构并将任务写入 `.dsh3d/reference-jobs/`。接口契约与限制见 [VISION_REFERENCE_INGEST.md](docs/VISION_REFERENCE_INGEST.md)。**当前完成的是参考包接收和持久化排队，不是自动生成 3D 网格**；BlenderDA worker、媒体回读、模型对照优化仍待开发。
+可设置 `DSH3D_REFERENCE_TOKEN` 启用 Bearer Token。视觉 Skill 将参考包 POST 到 `/references`；服务验证结构并将任务写入 `.dsh3d/reference-jobs/`。接口契约与限制见 [VISION_REFERENCE_INGEST.md](docs/VISION_REFERENCE_INGEST.md)。**当前已具备参考包接收、持久化排队和 BlenderDA 程序化初始 Blockout Worker**。Worker 可读取视觉摘要与几何备注，生成基础形体并保存 .blend，尝试导出 .glb。它不是图像到 3D 的真实重建，模型对照优化、媒体回读和高精度精修仍待开发。运行方法见 [BLENDERDA_WORKER.md](docs/BLENDERDA_WORKER.md)。
 
 ## 自动检测
 
@@ -81,7 +81,9 @@ py -3 tools/dsh3d.py doctor --blender "D:\\BlenderDA\\blender.exe" --unreal "D:\
 ├── README.md
 ├── LICENSES.md
 ├── tools/
-│   └── dsh3d.py
+│   ├── dsh3d.py
+│   ├── reference_receiver.py
+│   └── blenderda_worker.py
 ├── engines/
 │   ├── blenderda/README.md
 │   └── unreal-engine/README.md
