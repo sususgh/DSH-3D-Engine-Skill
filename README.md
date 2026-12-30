@@ -51,6 +51,16 @@ Windows PowerShell：
 py -3 tools/dsh3d.py doctor
 ```
 
+## 接收大肥鱼视觉参考包
+
+启动本机参考接收服务（默认仅监听 `127.0.0.1:8765`）：
+
+```powershell
+py -3 tools/reference_receiver.py --host 127.0.0.1 --port 8765
+```
+
+可设置 `DSH3D_REFERENCE_TOKEN` 启用 Bearer Token。视觉 Skill 将参考包 POST 到 `/references`；服务验证结构并将任务写入 `.dsh3d/reference-jobs/`。接口契约与限制见 [VISION_REFERENCE_INGEST.md](docs/VISION_REFERENCE_INGEST.md)。**当前完成的是参考包接收和持久化排队，不是自动生成 3D 网格**；BlenderDA worker、媒体回读、模型对照优化仍待开发。
+
 ## 自动检测
 
 可通过命令行显式指定软件路径：
