@@ -25,3 +25,15 @@
 - [ ] UE 5.9 sample project integration test
 - [ ] Performance budgets, LODs, collision, packaging validation
 - [ ] Release packaging and dependency/license audit
+
+## Vision-to-model integration
+
+- [x] Define a stable JSON reference packet in the Vision Skill.
+- [x] Add a loopback-only HTTP receiver with optional bearer-token protection.
+- [x] Validate and persist incoming reference packets as queued jobs.
+- [x] Implement a BlenderDA worker that consumes queued jobs and creates a procedural first-pass blockout from structured visual observations.
+- [ ] Add image/media retrieval through the DSH-owned attachment service (never copy arbitrary paths or URLs).
+- [ ] Compare generated output against reference views and iterate topology/material/shape.
+- [ ] Validate the complete workflow on the target Windows 10 machine.
+
+The worker and queue lifecycle are implemented and covered by tests. A real BlenderDA execution on the target Windows 10 machine is still required; this first-pass generator is not photogrammetry or exact image-to-3D reconstruction.

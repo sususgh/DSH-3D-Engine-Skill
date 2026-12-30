@@ -67,7 +67,12 @@ python tools/dsh3d.py doctor --blender /path/to/blender --unreal /path/to/Unreal
 python tools/dsh3d.py doctor
 python tools/dsh3d.py plan --task "制作一个可绑定骨骼的低多边形人物"
 python tools/dsh3d.py blender-script --script workflows/blender/create_primitive_scene.py
+python tools/blenderda_worker.py --once
 ```
+
+## 视觉参考任务 Worker
+
+当视觉 Skill 已把结构化参考包提交到本机接收端后，运行 `python tools/blenderda_worker.py --once` 处理一个排队任务；持续监听可运行 `python tools/blenderda_worker.py --poll-seconds 2`。Worker 需要已安装 BlenderDA/Blender，并通过 `DSH3D_BLENDER` 或 `--blender` 指定可执行文件。当前生成的是从视觉文字描述推导的程序化基础 Blockout，不是精确图像重建；必须将尺寸和遮挡不确定性保留在交付说明中。详情见 `docs/BLENDERDA_WORKER.md`。
 
 ## 适配器契约
 
