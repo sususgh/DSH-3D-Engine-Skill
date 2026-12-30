@@ -5,7 +5,10 @@ import argparse, json, subprocess, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
-from dsh3d import find_executable
+try:
+    from .dsh3d import find_executable
+except ImportError:
+    from dsh3d import find_executable
 
 DEFAULT_QUEUE = Path(".dsh3d/reference-jobs")
 DEFAULT_OUTPUT = Path("Generated/vision-blockouts")
